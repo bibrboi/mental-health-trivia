@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Kesihatan Mental</title>
+    <link rel="stylesheet" href="game1.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Trivia Kesihatan Mental</h1>
+        <div class="pixel-character">
+    <div class="pixel-hair"></div>
+    <div class="pixel-head">
+        <div class="pixel-eyes">
+            <div class="pixel-eye"></div>
+            <div class="pixel-eye"></div>
+        </div>
+        <div class="pixel-mouth"></div>
+    </div>
+    <div class="pixel-body"></div>
+    <div class="pixel-accessory"></div>
+</div>
+        
+        <div class="pixel-corner pixel-corner-tl"></div>
+        <div class="pixel-corner pixel-corner-tr"></div>
+        <div class="pixel-corner pixel-corner-bl"></div>
+        <div class="pixel-corner pixel-corner-br"></div>
+        
+        <div class="game-intro">
+            <p>Uji pengetahuan anda tentang kesihatan mental dengan trivia ini!</p>
+            <button id="start-btn" class="btn">Mula Main</button>
+        </div>
+        
+        <div class="game-area hidden">
+            <div class="question-container">
+                <p class="question-number">Soalan <span id="current-q">1</span>/<span id="total-q">10</span></p>
+                <h2 id="question-text">Memuatkan soalan...</h2>
+                <div class="options-container" id="options-container">
+                    <!-- Options will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="feedback hidden" id="feedback">
+                <p id="feedback-text"></p>
+                <button id="next-btn" class="btn">Soalan Seterusnya</button>
+            </div>
+            
+            <div class="score-container hidden" id="score-container">
+                <div class="pixel-star" style="top: 10px; left: 20px;"></div>
+                <div class="pixel-star" style="top: 10px; right: 20px;"></div>
+                <div class="pixel-star" style="bottom: 10px; left: 20px;"></div>
+                <div class="pixel-star" style="bottom: 10px; right: 20px;"></div>
+                
+                <h2>Tamat!</h2>
+                <p>Skor anda: <span id="score">0</span>/<span id="total">10</span></p>
+                <p id="score-message"></p>
+                <button id="restart-btn" class="btn">Main Lagi</button>
+                <p>credit: Zukran Aniq</p>
+                <p>-Computer Science: Computer Network-</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions data
+        const questions = [
+            {
+                question: "Apakah simptom biasa gangguan kebimbangan (anxiety)?",
+                options: [
+                    "Selera makan bertambah secara mendadak",
+                    "Berpeluh, gemuruh dan sukar bernafas",
+                    "Rambut gugur dengan banyak",
+                    "Selalu ketawa tanpa sebab"
+                ],
+                answer: 1,
+                explanation: "Betul! Gangguan kebimbangan sering menyebabkan gejala fizikal seperti berpeluh, gemuruh dan sukar bernafas."
+            },
+            {
+                question: "Apakah maksud kemurungan (depression)?",
+                options: [
+                    "Perasaan sedih sementara",
+                    "Gangguan mood yang berpanjangan dengan rasa putus asa",
+                    "Tidak suka bersosial",
+                    "Hanya berlaku kepada orang tua"
+                ],
+                answer: 1,
+                explanation: "Betul! Kemurungan adalah gangguan mood serius yang melibatkan perasaan putus asa yang berpanjangan."
+            },
+            {
+                question: "Bagaimana cara terbaik untuk membantu seseorang yang mengalami stres?",
+                options: [
+                    "Memaksa mereka bercerita",
+                    "Mendengar tanpa menghakimi dan memberi sokongan",
+                    "Mengabaikan mereka supaya mereka lebih kuat",
+                    "Menyalahkan mereka atas perasaan mereka"
+                ],
+                answer: 1,
+                explanation: "Betul! Mendengar tanpa menghakimi dan memberi sokongan adalah cara terbaik untuk membantu."
+            },
+            {
+                question: "Antara berikut, yang manakah tanda-tanda gangguan tekanan selepas trauma (PTSD)?",
+                options: [
+                    "Mimpi ngeri atau kilas balik tentang peristiwa traumatik",
+                    "Selera makan yang sangat tinggi",
+                    "Tidak boleh tidur langsung",
+                    "Sentiasa berasa sangat gembira"
+                ],
+                answer: 0,
+                explanation: "Betul! PTSD sering melibatkan mimpi ngeri atau kilas balik tentang peristiwa traumatik."
+            },
+            {
+                question: "Apakah yang boleh dilakukan untuk menjaga kesihatan mental?",
+                options: [
+                    "Bersenam dan tidur yang cukup",
+                    "Mengasingkan diri dari semua orang",
+                    "Minum alkohol untuk relaks",
+                    "Tidak bercakap langsung tentang perasaan"
+                ],
+                answer: 0,
+                explanation: "Betul! Bersenam dan tidur yang cukup adalah cara penting untuk menjaga kesihatan mental."
+            },
+            {
+                question: "Siapakah yang boleh membantu seseorang dengan masalah mental?",
+                options: [
+                    "Doktor, ahli psikologi atau kaunselor",
+                    "Hanya ahli keluarga terdekat",
+                    "Hanya rakan-rakan",
+                    "Tiada sesiapa, mereka perlu atasi sendiri"
+                ],
+                answer: 0,
+                explanation: "Betul! Profesional seperti doktor, ahli psikologi atau kaunselor boleh memberikan bantuan pakar."
+            },
+            {
+                question: "Apakah itu serangan panik (panic attack)?",
+                options: [
+                    "Rasa mengantuk yang teruk",
+                    "Ketakutan atau ketidakselesaan yang kuat secara tiba-tiba",
+                    "Keinginan untuk makan makanan manis",
+                    "Sakit kepala berpanjangan"
+                ],
+                answer: 1,
+                explanation: "Betul! Serangan panik melibatkan ketakutan atau ketidakselesaan yang kuat secara tiba-tiba."
+            },
+            {
+                question: "Antara berikut, manakah faktor risiko kemurungan?",
+                options: [
+                    "Genetik, trauma, atau tekanan kronik",
+                    "Makan terlalu banyak sayur",
+                    "Kerap bersenam",
+                    "Memiliki banyak wang"
+                ],
+                answer: 0,
+                explanation: "Betul! Genetik, trauma atau tekanan kronik adalah faktor risiko utama untuk kemurungan."
+            },
+            {
+                question: "Apakah yang dimaksudkan dengan gangguan bipolar?",
+                options: [
+                    "Perubahan mood melampau antara mania dan kemurungan",
+                    "Tidak boleh membuat keputusan",
+                    "Hanya suka bersendirian",
+                    "Selalu lupa nama orang"
+                ],
+                answer: 0,
+                explanation: "Betul! Gangguan bipolar melibatkan perubahan mood melampau antara mania dan kemurungan."
+            },
+            {
+                question: "Mengapa penting untuk bercakap tentang kesihatan mental?",
+                options: [
+                    "Untuk mengurangkan stigma dan mendapatkan bantuan",
+                    "Supaya orang lain tahu kelemahan kita",
+                    "Untuk memalukan orang yang bermasalah",
+                    "Tiada faedah, lebih baik diam"
+                ],
+                answer: 0,
+                explanation: "Betul! Bercakap tentang kesihatan mental membantu mengurangkan stigma dan memudahkan akses kepada bantuan."
+            }
+        ];
+
+        // DOM elements
+        const startBtn = document.getElementById('start-btn');
+        const gameIntro = document.querySelector('.game-intro');
+        const gameArea = document.querySelector('.game-area');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreContainer = document.getElementById('score-container');
+        const scoreElement = document.getElementById('score');
+        const totalElement = document.getElementById('total');
+        const scoreMessage = document.getElementById('score-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const currentQ = document.getElementById('current-q');
+        const totalQ = document.getElementById('total-q');
+
+        // Game variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const totalQuestions = questions.length;
+
+        // Initialize game
+        totalQ.textContent = totalQuestions;
+        totalElement.textContent = totalQuestions;
+
+        // Event listeners
+        startBtn.addEventListener('click', startGame);
+        nextBtn.addEventListener('click', showNextQuestion);
+        restartBtn.addEventListener('click', restartGame);
+
+        // Functions
+        function startGame() {
+            gameIntro.classList.add('hidden');
+            gameArea.classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            currentQ.textContent = currentQuestionIndex + 1;
+            const question = questions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.classList.add('btn', 'option-btn');
+                button.textContent = option;
+                button.addEventListener('click', () => selectAnswer(index));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            const optionButtons = document.querySelectorAll('.option-btn');
+            
+            // Disable all buttons
+            optionButtons.forEach(button => {
+                button.disabled = true;
+            });
+            
+            // Mark correct and incorrect answers
+            optionButtons.forEach((button, index) => {
+                if (index === question.answer) {
+                    button.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.answer) {
+                    button.classList.add('incorrect');
+                }
+            });
+            
+            // Update score and show feedback
+            if (selectedIndex === question.answer) {
+                score++;
+                feedbackText.textContent = question.explanation;
+            } else {
+                feedbackText.textContent = `Tidak tepat. ${question.explanation}`;
+            }
+            
+            feedback.classList.remove('hidden');
+        }
+
+        if (selectedIndex === question.answer) {
+    document.querySelector('.pixel-character').classList.add('correct-answer');
+    setTimeout(() => {
+        document.querySelector('.pixel-character').classList.remove('correct-answer');
+    }, 1500);
+} else {
+    document.querySelector('.pixel-character').classList.add('incorrect-answer');
+    setTimeout(() => {
+        document.querySelector('.pixel-character').classList.remove('incorrect-answer');
+    }, 1500);
+}
+
+        function showNextQuestion() {
+            feedback.classList.add('hidden');
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        document.querySelector('.pixel-character').classList.add('showing-question');
+
+        function endGame() {
+            questionText.classList.add('hidden');
+            optionsContainer.classList.add('hidden');
+            feedback.classList.add('hidden');
+            scoreContainer.classList.remove('hidden');
+            
+            scoreElement.textContent = score;
+            
+            // Custom message based on score
+            if (score === totalQuestions) {
+                scoreMessage.textContent = "Cemerlang! Ilmu tentang kesihatan mental anda sangat baik!";
+            } else if (score >= totalQuestions * 0.7) {
+                scoreMessage.textContent = "Bagus! Pengetahuan anda tentang kesihatan mental cukup baik.";
+            } else if (score >= totalQuestions * 0.4) {
+                scoreMessage.textContent = "Baik! Anda mempunyai asas pengetahuan tentang kesihatan mental.";
+            } else {
+                scoreMessage.textContent = "Terima kasih kerana bermain! Ini peluang untuk belajar lebih tentang kesihatan mental.";
+            }
+        }
+
+        if (score === totalQuestions) {
+    document.querySelector('.pixel-character').classList.add('game-won');
+}
+
+        function restartGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            questionText.classList.remove('hidden');
+            optionsContainer.classList.remove('hidden');
+            scoreContainer.classList.add('hidden');
+            
+            showQuestion();
+        }
+    </script>
+</body>
+</html>
