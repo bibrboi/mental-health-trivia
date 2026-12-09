@@ -6,20 +6,21 @@ body {
     font-family: 'VT323', monospace;
     background-color: #e0f7fa;
     margin: 0;
-    padding: 0;
+    padding: 24px;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    box-sizing: border-box;
     color: #2d3436;
-    background-image: 
+    background-image:
         radial-gradient(circle at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 20%),
         radial-gradient(circle at 90% 80%, rgba(255,255,255,0.8) 0%, transparent 20%);
     image-rendering: pixelated;
 }
 
-.hidden {
-    display: none !important;
+[hidden] {
+    display: none;
 }
 
 /* Pixel Art Decorative Elements */
@@ -59,12 +60,13 @@ body {
 .game-container {
     background-color: #ffffff;
     border-radius: 5px;
-    box-shadow: 
+    box-shadow:
         8px 8px 0 #00b894,
         12px 12px 0 rgba(0,0,0,0.1);
     padding: 30px;
-    width: 90%;
-    max-width: 600px;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 668px;
     text-align: center;
     position: relative;
     border: 4px solid #2d3436;
@@ -88,7 +90,7 @@ body {
     color: #e84393;
     margin-bottom: 20px;
     font-family: 'Press Start 2P', cursive;
-    font-size: 28px;
+    font-size: clamp(16px, 4vw, 28px);
     text-shadow: 3px 3px 0 #fd79a8;
     letter-spacing: 2px;
 }
@@ -102,11 +104,10 @@ body {
 /* Enhanced Pixel Art Character with Animations */
 .pixel-character {
     width: 80px;
-    height: 80px;
+    height: 98px;
     margin: 0 auto 20px;
     position: relative;
     image-rendering: pixelated;
-    transform-style: preserve-3d;
 }
 
 /* Character Base */
@@ -174,7 +175,7 @@ body {
 }
 
 /* Happy Face (correct answer) */
-.correct-answer .pixel-mouth {
+[data-mood="correct"] .pixel-mouth {
     width: 20px;
     height: 10px;
     border-radius: 0 0 10px 10px;
@@ -182,16 +183,16 @@ body {
     left: 30px;
 }
 
-.correct-answer .pixel-eyes {
+[data-mood="correct"] .pixel-eyes {
     transform: translateY(-2px);
 }
 
-.correct-answer .pixel-eye {
+[data-mood="correct"] .pixel-eye {
     animation: blink 0.3s;
 }
 
 /* Sad Face (wrong answer) */
-.incorrect-answer .pixel-mouth {
+[data-mood="incorrect"] .pixel-mouth {
     width: 20px;
     height: 4px;
     border-radius: 10px 10px 0 0;
@@ -199,24 +200,24 @@ body {
     left: 30px;
 }
 
-.incorrect-answer .pixel-eyes {
+[data-mood="incorrect"] .pixel-eyes {
     transform: translateY(2px);
 }
 
 /* Thinking Face (question state) */
-.showing-question .pixel-mouth {
+[data-mood="thinking"] .pixel-mouth {
     width: 12px;
     height: 2px;
     top: 45px;
     left: 34px;
 }
 
-.showing-question .pixel-eye {
-    animation: squint 2s infinite;
+[data-mood="thinking"] .pixel-eye {
+    animation: squint 2s;
 }
 
 /* Celebratory Face (game win) */
-.game-won .pixel-mouth {
+[data-mood="celebrating"] .pixel-mouth {
     width: 24px;
     height: 12px;
     border-radius: 0 0 12px 12px;
@@ -224,9 +225,9 @@ body {
     left: 28px;
 }
 
-.game-won .pixel-eye {
+[data-mood="celebrating"] .pixel-eye {
     transform: scaleY(0.6);
-    animation: happy-blink 1s infinite;
+    animation: happy-blink 1s 3;
 }
 
 /* Animations */
@@ -255,26 +256,6 @@ body {
     left: 30px;
     z-index: 12;
     clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-}
-
-.pixel-character::before {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background-color: #2d3436;
-    top: 20px;
-    left: 20px;
-}
-
-.pixel-character::after {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background-color: #2d3436;
-    top: 20px;
-    right: 20px;
 }
 
 /* Question Area */
@@ -330,12 +311,11 @@ body {
 .btn {
     background-color: #a29bfe;
     color: #2d3436;
-    border: none;
     border-radius: 0;
     padding: 12px 20px;
     font-size: 20px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     margin: 5px 0;
     font-family: 'VT323', monospace;
     border: 3px solid #2d3436;
@@ -344,14 +324,14 @@ body {
     overflow: hidden;
 }
 
-.btn:hover {
+.btn:enabled:hover {
     background-color: #6c5ce7;
     color: white;
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0 #2d3436;
 }
 
-.btn:active {
+.btn:enabled:active {
     transform: translate(4px, 4px);
     box-shadow: none;
 }
@@ -360,10 +340,9 @@ body {
     background-color: #fab1a0;
     color: #2d3436;
     text-align: left;
-    border: 3px solid #2d3436;
 }
 
-.option-btn:hover {
+.option-btn:enabled:hover {
     background-color: #ff7675;
     color: white;
 }
@@ -371,14 +350,12 @@ body {
 .option-btn.correct {
     background-color: #55efc4;
     color: #2d3436;
-    border-color: #2d3436;
     animation: pulse 0.5s;
 }
 
 .option-btn.incorrect {
     background-color: #ff7675;
     color: white;
-    border-color: #2d3436;
     animation: shake 0.5s;
 }
 
@@ -483,24 +460,40 @@ body {
 @media (max-width: 500px) {
     .game-container {
         padding: 20px;
-        width: 95%;
     }
-    
-    .game-container h1 {
-        font-size: 20px;
-    }
-    
+
     #question-text {
         font-size: 18px;
     }
-    
+
     .btn {
         padding: 10px 15px;
         font-size: 18px;
     }
-    
-    .pixel-character {
-        width: 60px;
-        height: 60px;
+}
+
+.pixel-star:nth-child(-n+2) { top: 10px; }
+.pixel-star:nth-child(n+3) { bottom: 10px; }
+.pixel-star:nth-child(odd) { left: 20px; }
+.pixel-star:nth-child(even) { right: 20px; }
+
+.btn:focus-visible {
+    outline: 3px solid #2d3436;
+    outline-offset: 4px;
+}
+
+.btn:disabled {
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .option-btn.correct,
+    .option-btn.incorrect,
+    [data-mood] .pixel-eye {
+        animation: none;
+    }
+
+    .btn {
+        transition: none;
     }
 }
