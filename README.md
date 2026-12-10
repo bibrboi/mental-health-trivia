@@ -1,6 +1,6 @@
 # Trivia Kesihatan Mental
 
-Trivia Kesihatan Mental is a Malay-language browser quiz about mental health. Its 10 multiple-choice questions cover common symptoms, ways to look after your mental health, and how to support someone experiencing stress.
+Trivia Kesihatan Mental is a Malay-language browser quiz about mental health. Its 10 multiple-choice questions cover common symptoms, ways to look after your mental health and how to support someone experiencing stress.
 
 ## Run locally
 
